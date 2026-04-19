@@ -1,0 +1,323 @@
+/* ====================================================
+   MAIN 3-COLUMN LAYOUT
+   Left (190px) | Center (1fr) | Right (260px)
+   All three span the full height in one unified grid.
+   ==================================================== */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 188px 1fr 256px;
+  grid-template-rows: 1fr;       /* single row — each column manages its own height */
+  column-gap: 12px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+
+/* =============================================
+   LEFT COLUMN
+   ============================================= */
+.col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.month-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.tracker-subtitle {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: -6px;
+}
+
+.calendar-settings { padding: 9px 11px; }
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.setting-row:last-child { margin-bottom: 0; }
+.setting-row label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  min-width: 36px;
+}
+
+.hero-image-container {
+  height: 130px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--blue-light) 0%, var(--pink-light) 100%);
+}
+.hero-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+}
+.hero-emoji { font-size: 38px; }
+.hero-tagline {
+  font-family: var(--font-display);
+  font-style: italic; font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.affirmation-card {
+  background: var(--blue-light);
+  border: none; box-shadow: none;
+  padding: 10px 11px; position: relative;
+}
+.affirmation-label {
+  font-style: italic; font-size: 10px;
+  color: var(--text-muted); margin-bottom: 3px;
+}
+.affirmation-text {
+  font-family: var(--font-display);
+  font-style: italic; font-size: 11.5px;
+  color: var(--text-primary); line-height: 1.45; outline: none;
+}
+.affirmation-text[contenteditable="true"] {
+  border-bottom: 1.5px dashed var(--blue-dark); padding-bottom: 2px;
+}
+.affirmation-edit-btn {
+  position: absolute; top: 7px; right: 8px;
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); font-size: 13px;
+  transition: color var(--transition);
+}
+.affirmation-edit-btn:hover { color: var(--text-primary); }
+
+/* =============================================
+   CENTER COLUMN — one unified card
+   Contains: line chart → bar chart → grid
+   ============================================= */
+.col-center {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  min-width: 0;
+  /* No horizontal padding — child sections handle their own */
+}
+
+/* Line chart section — tighter height */
+.center-line-section {
+  padding: 10px 14px 4px;
+}
+.center-line-section canvas {
+  width: 100% !important;
+  display: block;
+}
+
+/* Thin separator */
+.center-divider {
+  height: 1px;
+  background: var(--surface-2);
+  margin: 0 14px;
+}
+
+/* Bar chart section — no bottom padding, flows into grid */
+.center-bar-section {
+  padding: 6px 14px 2px;
+}
+.center-bar-section canvas {
+  width: 100% !important;
+  display: block;
+}
+
+.week-labels-top {
+  display: flex;
+  justify-content: space-around;
+  font-size: 9px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  margin-left: 171px; /* Align precisely with grid table */
+}
+
+.week-pills {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 0 4px;
+  gap: 4px;
+  margin-left: 171px; /* Align precisely with grid table */
+}
+.week-pill {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+}
+.week-pill-label {
+  font-size: 8px; font-style: italic; color: var(--text-muted);
+}
+
+/* Grid toolbar (DAILY HABITS header) — separates chart from grid */
+.grid-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-top: 1px solid var(--surface-2);
+  border-bottom: 1px solid var(--surface-2);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+}
+
+.section-title-badge {
+  background: var(--blue);
+  color: var(--w1-text);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.grid-month-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Grid table wrapper — fills remaining space */
+.grid-table-wrapper {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 420px;
+  /* Make the entire table (names + checkboxes) scroll together horizontally */
+}
+
+/* Remove the disconnected left-float of sticky sticky cells when scrolled to start */
+.habit-grid thead th:first-child,
+.habit-grid thead th:nth-child(2) {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  background: var(--surface);
+}
+.habit-grid thead th:nth-child(2) {
+  left: 22px;
+}
+
+/* =============================================
+   RIGHT COLUMN
+   ============================================= */
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Stats row: progress card + habits donut side by side */
+.stats-row {
+  display: flex;
+  gap: 10px;
+}
+
+.progress-card {
+  flex: 1;
+  background: var(--pink-light);
+  border: none; box-shadow: none;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.stat-label {
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-secondary); margin-bottom: 4px;
+}
+.stat-pct {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 700;
+  color: var(--text-primary); line-height: 1; margin-bottom: 4px;
+}
+.stat-sub { font-size: 9.5px; color: var(--text-muted); }
+
+.habits-donut-card {
+  background: var(--pink-light);
+  border: none; box-shadow: none;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 10px; min-width: 85px; flex: 0 0 auto;
+}
+.habit-count-display {
+  font-size: 9.5px; color: var(--text-secondary);
+  margin-top: 4px; font-weight: 500;
+}
+
+/* Top habits card */
+.top-habits-card { flex: 1; }
+
+.top-habits-cols {
+  display: flex; justify-content: space-between;
+  font-size: 8px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 3px 0; border-bottom: 1px solid var(--surface-2); margin-bottom: 5px;
+}
+#top-habits-list { display: flex; flex-direction: column; gap: 5px; }
+
+.top-habit-row { display: flex; align-items: center; gap: 5px; padding: 2px 0; }
+.top-habit-rank { font-size: 8.5px; color: var(--text-muted); min-width: 13px; font-weight: 600; }
+.top-habit-name { flex: 1; font-size: 10.5px; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-habit-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 60px; }
+.top-habit-pct { font-size: 10px; font-weight: 600; color: var(--text-secondary); }
+.top-habit-bar-track { width: 60px; height: 4px; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.top-habit-bar-fill { height: 100%; border-radius: 2px; transition: width .6s cubic-bezier(.4,0,.2,1); }
+.top-habits-footer { font-size: 8.5px; font-style: italic; color: var(--text-muted); margin-top: 7px; text-align: right; }
+
+/* Progress sidebar */
+.progress-section { flex: 1; }
+.progress-sub { font-size: 10.5px; color: var(--text-muted); margin-bottom: 8px; }
+
+.progress-cols-header {
+  display: grid;
+  grid-template-columns: 30px 34px 40px 1fr;
+  gap: 3px;
+  font-size: 8px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--surface-2);
+  margin-bottom: 4px;
+}
+#progress-rows { display: flex; flex-direction: column; gap: 5px; max-height: 360px; overflow-y: auto; }
+
+.progress-row {
+  display: grid;
+  grid-template-columns: 30px 34px 40px 1fr;
+  gap: 3px;
+  align-items: center;
+  padding: 2px 0;
+}
+.pr-goal, .pr-pct, .pr-count { font-size: 9.5px; color: var(--text-secondary); text-align: center; }
+.pr-streak-track { height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.pr-streak-bar { height: 100%; border-radius: 3px; background: var(--blue); transition: width .5s ease; }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .main-layout { grid-template-columns: 170px 1fr 230px; }
+}
+@media (max-width: 900px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .col-right { display: grid; grid-template-columns: 1fr 1fr; }
+}

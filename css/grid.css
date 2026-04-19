@@ -1,0 +1,181 @@
+/* ====================================================
+   HABIT GRID TABLE STYLES
+   The grid now lives inside .col-center (no wrapper panel)
+   ==================================================== */
+
+/* ---- Habit Grid Table ---- */
+.habit-grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 11px;
+}
+
+/* Week label row */
+.row-week-label th {
+  font-size: 8.5px;
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px 2px 2px;
+  font-weight: 400;
+}
+
+/* Day letter row */
+.row-day-letter th {
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+  padding: 2px 1px;
+  min-width: 20px;
+  color: var(--text-secondary);
+}
+
+/* Day number row */
+.row-day-num th {
+  font-size: 10px;
+  font-weight: 400;
+  text-align: center;
+  padding: 2px 1px 5px;
+  color: var(--text-primary);
+}
+
+/* Today column header */
+th.today-col { font-weight: 700 !important; }
+th.today-col .day-num-inner {
+  background: var(--text-primary);
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+}
+
+/* Week banding — header */
+.wh-1 { background: rgba(197,216,240,.35); color: var(--w1-text) !important; }
+.wh-2 { background: rgba(245,198,208,.35); color: var(--w2-text) !important; }
+.wh-3 { background: rgba(178,224,216,.35); color: var(--w3-text) !important; }
+.wh-4 { background: rgba(249,228,160,.35); color: var(--w4-text) !important; }
+.wh-5 { background: rgba(212,197,240,.35); color: var(--w5-text) !important; }
+
+/* ---- Habit Rows ---- */
+.habit-row { transition: background var(--transition); }
+.habit-row:hover { background: var(--surface-2); }
+.habit-row:hover .cell-name-sticky { background: var(--surface-2); }
+
+.habit-row td { padding: 2px 1px; vertical-align: middle; }
+
+/* Sticky left cells */
+.cell-num-sticky, .cell-name-sticky {
+  position: sticky;
+  z-index: 10;
+  background: var(--surface);
+}
+.cell-num-sticky {
+  left: 0;
+  width: 26px !important;
+  font-size: 9px; color: var(--text-muted);
+  text-align: right;
+  padding: 2px 5px 2px 0px !important;
+}
+.cell-name-sticky {
+  left: 26px;
+  width: 145px !important;
+  font-size: 11px; color: var(--text-primary);
+  padding: 3px 6px 3px 2px !important;
+  border-right: 1px solid var(--border);
+  transition: background var(--transition), color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.habit-name-text {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  flex: 1; user-select: none;
+}
+.habit-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0; pointer-events: none; /* hidden by default */
+  transition: opacity 0.15s ease;
+}
+.cell-name-sticky:hover .habit-actions {
+  opacity: 1; pointer-events: auto; /* show on hover */
+}
+.action-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 11px; color: var(--text-muted);
+  padding: 3px 5px;
+  border-radius: 3px;
+  transition: background 0.2s, color 0.2s;
+}
+.action-btn:hover { background: rgba(0,0,0,0.06); color: var(--text-primary); }
+.action-delete:hover { color: #c0392b; background: #fff0ee; }
+
+.cell-name-sticky:hover {
+  background: var(--blue-light) !important;
+}
+/* Inline rename active state */
+.habit-name-text[contenteditable="true"] {
+  cursor: text;
+  user-select: text;
+  white-space: normal;
+  overflow: visible;
+  z-index: 20;
+  outline: 2px solid var(--yellow-dark);
+  background: var(--yellow-light);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+/* ---- Checkbox Cells ---- */
+td.cell-checkbox {
+  text-align: center; padding: 1px !important;
+}
+
+/* Week column banding on body */
+td.wb-1 { background-color: rgba(77,163,255,.06); }
+td.wb-2 { background-color: rgba(255,77,109,.06); }
+td.wb-3 { background-color: rgba(0,230,195,.06); }
+td.wb-4 { background-color: rgba(255,204,0,.06); }
+td.wb-5 { background-color: rgba(170,128,255,.06); }
+td.today-bg { background-color: rgba(0,0,0,.05) !important; }
+
+.check-box {
+  width: 100%; max-width: 15px; 
+  height: 15px;
+  margin: 0 auto;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  background: white;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease;
+  font-size: 0;
+  user-select: none;
+}
+.check-box:hover { border-color: var(--text-muted); transform: scale(1.15); }
+.check-box.checked {
+  border-color: transparent;
+  animation: checkPop .2s ease;
+}
+.check-box.checked::after { content: '✓'; font-size: 9px; color: white; font-weight: 700; }
+
+/* ---- Add Habit Row ---- */
+.add-row td { padding: 6px 8px; text-align: left; }
+.btn-add-inline {
+  font-size: 11px; color: var(--text-muted);
+  background: none;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--r-sm);
+  padding: 4px 14px; cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-body);
+}
+.btn-add-inline:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+  background: var(--surface-2);
+}

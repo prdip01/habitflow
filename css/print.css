@@ -1,0 +1,221 @@
+/* ====================================================
+   PRINT / PDF STYLES
+   ==================================================== */
+
+/* Screen: hide print-only content */
+.print-only { display: none !important; }
+
+/* Trigger: when user clicks Print button, add .print-mode to body */
+body.print-mode .no-print { display: none !important; }
+body.print-mode .print-only { display: block !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+
+  body {
+    background: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    color: #333;
+  }
+
+  * { box-shadow: none !important; }
+
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+}
+
+/* ---- Print Page ---- */
+.print-view {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  color: #333;
+}
+
+.print-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 14mm 16mm;
+  background: white;
+}
+
+/* ---- Print Header ---- */
+.print-header {
+  text-align: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 2.5px solid #222;
+}
+
+.print-month-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 36pt;
+  font-style: italic;
+  font-weight: 400;
+  color: #111;
+  line-height: 1;
+}
+
+.print-motivational {
+  font-size: 13pt;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #111;
+  margin: 6px 0 4px;
+}
+
+.print-subtitle {
+  font-size: 8pt;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* ---- Print Columns ---- */
+.print-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.print-section { margin-bottom: 16px; }
+
+.print-section-title {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ccc;
+}
+
+/* ---- Protocols Grid ---- */
+.protocols-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+}
+.protocols-table th {
+  font-weight: 600;
+  padding: 2px 3px;
+  text-align: center;
+  border: 0.5px solid #ddd;
+  background: #f5f5f5;
+  font-size: 6.5pt;
+  color: #555;
+}
+.protocols-table td {
+  padding: 3px 4px;
+  border: 0.5px solid #ddd;
+  vertical-align: middle;
+}
+.protocols-table .pt-name {
+  max-width: 100px;
+  font-size: 7pt;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.protocols-table .pt-box {
+  width: 12px; height: 12px;
+  text-align: center;
+  padding: 1px !important;
+}
+.pt-check {
+  width: 10px; height: 10px;
+  border: 1px solid #bbb;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ---- Screen Time Grid ---- */
+.screentime-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  font-size: 6.5pt;
+}
+.st-header {
+  text-align: center;
+  font-weight: 600;
+  color: #666;
+  padding: 2px;
+  background: #f5f5f5;
+  border: 0.5px solid #ddd;
+}
+.st-day {
+  text-align: center;
+  font-weight: 500;
+  color: #888;
+  padding: 2px;
+  border: 0.5px solid #ddd;
+
+}
+.st-cell {
+  height: 14px;
+  border: 0.5px solid #ddd;
+  background: white;
+}
+
+/* ---- Mood Chart ---- */
+.mood-chart-wrap {
+  position: relative;
+}
+.mood-y-axis {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  position: absolute; left: 0; top: 0; bottom: 20px;
+  padding: 2px 0;
+}
+.mood-y-label {
+  font-size: 6pt; color: #aaa; text-align: right; line-height: 1;
+}
+.mood-grid-svg {
+  width: 100%;
+  height: 100px;
+  border-bottom: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+  margin-left: 20px;
+  display: block;
+}
+.mood-x-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 22px;
+  margin-top: 2px;
+}
+.mood-x-label { font-size: 5.5pt; color: #aaa; }
+
+/* ---- Achievements ---- */
+.achievement-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.achievement-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 0.75px solid #ddd;
+  padding-bottom: 8px;
+}
+.achievement-bullet {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #bbb;
+  flex-shrink: 0;
+}
+.achievement-text {
+  flex: 1;
+  font-size: 8pt;
+  color: #aaa;
+  font-style: italic;
+}

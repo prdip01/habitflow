@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HabitFlow — Your Monthly Progress Hub</title>
+  <meta name="description" content="Track up to 25 daily habits with smart analytics, live charts, and a printable PDF template.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/grid.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<!-- ===== SCREEN VIEW ===== -->
+<div class="app no-print" id="app">
+
+  <!-- Top Nav -->
+  <nav class="top-nav">
+    <div class="nav-brand">
+      <span class="nav-logo">✦</span>
+      <span class="nav-title">HabitFlow</span>
+    </div>
+    <div class="nav-controls">
+      <button class="btn btn-ghost" id="btn-add-habit">＋ Add Habit</button>
+      <button class="btn btn-ghost" id="btn-export">⬇ Export JSON</button>
+      <button class="btn btn-ghost" id="btn-import-label">⬆ Import</button>
+      <input type="file" id="btn-import" accept=".json" style="display:none">
+      <button class="btn btn-primary" id="btn-print-pdf">🖨 Print / PDF</button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN 3-COLUMN LAYOUT ===== -->
+  <div class="main-layout">
+
+    <!-- ╔══════════════╗ -->
+    <!-- ║  LEFT COLUMN ║  spans all rows -->
+    <!-- ╚══════════════╝ -->
+    <div class="col-left">
+      <h1 class="month-title" id="month-title">April</h1>
+      <p class="tracker-subtitle">HABIT TRACKER</p>
+
+      <div class="calendar-settings card">
+        <div class="setting-row">
+          <label>MONTH</label>
+          <select id="sel-month" class="sel">
+            <option value="0">January</option><option value="1">February</option>
+            <option value="2">March</option><option value="3">April</option>
+            <option value="4">May</option><option value="5">June</option>
+            <option value="6">July</option><option value="7">August</option>
+            <option value="8">September</option><option value="9">October</option>
+            <option value="10">November</option><option value="11">December</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>YEAR</label>
+          <select id="sel-year" class="sel"></select>
+        </div>
+      </div>
+
+      <div class="hero-image-container">
+        <div class="hero-placeholder">
+          <div class="hero-emoji">🌸</div>
+          <div class="hero-tagline">Build better habits.</div>
+        </div>
+      </div>
+
+      <div class="affirmation-card card" id="affirmation-card">
+        <p class="affirmation-label">I am...</p>
+        <p class="affirmation-text" id="affirmation-text" contenteditable="false">focused, intentional, and ready for the month ahead.</p>
+        <button class="affirmation-edit-btn" id="btn-edit-affirmation" title="Edit affirmation">✎</button>
+      </div>
+    </div>
+
+    <!-- ╔═══════════════════════════════════╗ -->
+    <!-- ║  CENTER COLUMN — all in one card  ║ -->
+    <!-- ╚═══════════════════════════════════╝ -->
+    <div class="col-center card">
+
+      <!-- Line chart -->
+      <div class="center-line-section">
+        <canvas id="lineChart" height="85"></canvas>
+      </div>
+
+      <!-- Divider -->
+      <div class="center-divider"></div>
+
+      <!-- Bar chart + week labels + pills -->
+      <div class="center-bar-section">
+        <div class="week-labels-top">
+          <span>week 1</span><span>week 2</span><span>week 3</span><span>week 4</span><span>week 5</span>
+        </div>
+        <canvas id="barChart" height="100"></canvas>
+        <div class="week-pills" id="week-pills"></div>
+      </div>
+
+      <!-- Divider with DAILY HABITS label -->
+      <div class="grid-toolbar">
+        <div class="section-title-badge">DAILY HABITS</div>
+        <div class="grid-month-display" id="grid-month-display">April 2026</div>
+      </div>
+
+      <!-- Habit grid -->
+      <div class="grid-table-wrapper">
+        <table class="habit-grid" id="habit-grid"></table>
+      </div>
+
+    </div><!-- end col-center -->
+
+    <!-- ╔═══════════════════════════════╗ -->
+    <!-- ║  RIGHT COLUMN — stacked cards ║ -->
+    <!-- ╚═══════════════════════════════╝ -->
+    <div class="col-right">
+
+      <!-- Stats row: progress % + habits donut -->
+      <div class="stats-row">
+        <div class="progress-card card">
+          <div class="stat-label">DAILY PROGRESS</div>
+          <div class="stat-pct" id="stat-pct">0%</div>
+          <div class="stat-sub" id="stat-sub">0 / 0 completed</div>
+        </div>
+        <div class="habits-donut-card card">
+          <div class="stat-label">HABITS</div>
+          <canvas id="donutChart" width="68" height="68"></canvas>
+          <div class="habit-count-display">
+            <span id="habits-tracked">0</span> / <span id="habits-cap">25</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 10 habits -->
+      <div class="top-habits-card card">
+        <div class="card-header">TOP 10 HABITS</div>
+        <div class="top-habits-cols">
+          <span>daily habit</span><span>progress</span>
+        </div>
+        <div id="top-habits-list"></div>
+        <p class="top-habits-footer">Keep going! ✨</p>
+      </div>
+
+      <!-- Daily progress sidebar -->
+      <div class="progress-section card">
+        <div class="card-header">DAILY PROGRESS</div>
+        <div class="progress-sub" id="progress-sub-label">0 / 0 completed</div>
+        <div class="progress-cols-header">
+          <span>goal</span><span>%</span><span>count</span><span>streak</span>
+        </div>
+        <div id="progress-rows"></div>
+      </div>
+
+    </div><!-- end col-right -->
+
+  </div><!-- end main-layout -->
+
+  <!-- Footer -->
+  <footer class="app-footer no-print">
+    <div class="footer-inner">
+      <span class="footer-made">Made with <span class="footer-heart">♥</span> by</span>
+      <a href="https://www.instagram.com/prdip01?igsh=YjJqYTc5cTFjemFk&utm_source=qr"
+         target="_blank" rel="noopener noreferrer"
+         class="footer-creator" id="footer-instagram-link">
+        <span class="footer-ig-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+                <stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/>
+                <stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/>
+                <stop offset="90%" stop-color="#285AEB"/>
+              </radialGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5" fill="url(#ig-grad)"/>
+            <circle cx="12" cy="12" r="4.5" stroke="white" stroke-width="1.8" fill="none"/>
+            <circle cx="17.2" cy="6.8" r="1.2" fill="white"/>
+          </svg>
+        </span>
+        <span class="footer-name">Pradeep Kumar</span>
+      </a>
+    </div>
+  </footer>
+
+</div><!-- end .app -->
+
+<!-- ===== ADD/EDIT HABIT MODAL ===== -->
+<div class="modal-overlay hidden" id="modal-habit">
+  <div class="modal card">
+    <h2 class="modal-title" id="modal-habit-title">Add New Habit</h2>
+    <div class="form-group">
+      <label for="input-habit-name">Habit Name</label>
+      <input type="text" id="input-habit-name" class="form-input" placeholder="e.g. Read 10 pages" maxlength="40" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label for="input-habit-goal">Monthly Goal (days)</label>
+      <input type="number" id="input-habit-goal" class="form-input" value="20" min="1" max="31">
+    </div>
+    <div class="form-group">
+      <label>Color</label>
+      <div class="color-picker" id="color-picker"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btn-cancel-habit">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-habit">Save Habit</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ===== PRINT VIEW ===== -->
+<div class="print-view print-only" id="print-view">
+  <div class="print-page">
+    <div class="print-header">
+      <div class="print-month-label" id="print-month-label">April 2026</div>
+      <div class="print-motivational">IT'S NOT OVER UNTIL I WIN</div>
+      <div class="print-subtitle">HABIT TRACKER</div>
+    </div>
+    <div class="print-columns">
+      <div class="print-col-left">
+        <div class="print-section">
+          <h3 class="print-section-title">PROTOCOLS</h3>
+          <div id="print-protocols"></div>
+        </div>
+        <div class="print-section">
+          <h3 class="print-section-title">ACHIEVEMENTS</h3>
+          <div class="achievement-lines" id="print-achievements"></div>
+        </div>
+      </div>
+      <div class="print-col-right">
+        <div class="print-section">
+          <h3 class="print-section-title">SCREEN TIME LOG</h3>
+          <div class="screentime-grid" id="print-screentime"></div>
+        </div>
+        <div class="print-section">
+          <h3 class="print-section-title">MOOD / METRIC CHART</h3>
+          <div class="mood-chart-wrap" id="print-mood"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/calendar.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/grid.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
